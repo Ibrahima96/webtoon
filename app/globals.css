@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #00E676;
+  --color-editor-bg: #121212;
+  --color-panel-bg: rgba(30, 30, 30, 0.7);
+  --color-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-editor-bg text-white overflow-hidden;
+  }
+}
+
+.glass {
+  @apply bg-panel-bg backdrop-blur-xl border border-border;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes ken-burns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.2) translate(-2%, -2%); }
+}
+
+.ken-burns {
+  animation: ken-burns 10s ease-in-out infinite alternate;
+}
